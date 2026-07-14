@@ -6,22 +6,29 @@ def get_player_pos() -> tuple[float, float, float]:
         s = input("Enter new coordinates as floats in format 'x,y,z': ")
         points = s.split(",")
         try:
-            if len(points) != 3:
-                raise SyntaxError("Invalid syntax")
-            i = 0
-            while (i < 3):
-                x = float(points[i])
-                i += 1
-                y = float(points[i])
-                i += 1
-                z = float(points[i])
-                break
-            break
-        except ValueError as e:
-            print(f"Error on parameter '{points[i]}': {e}")
-        except SyntaxError as e:
-            print(e)
-    return (x, y, z)
+            x_str, y_str, z_str = points
+        except ValueError:
+            print("Invalid syntax")
+            continue
+        try:
+            x = float(x_str)
+        except ValueError:
+            print(f"Error on parameter '{x_str}': "
+                  f"could not convert string to float: '{x_str}'")
+            continue
+        try:
+            y = float(y_str)
+        except ValueError:
+            print(f"Error on parameter '{y_str}': "
+                  f"could not convert string to float: '{y_str}'")
+            continue
+        try:
+            z = float(z_str)
+            return (x, y, z)
+        except ValueError:
+            print(f"Error on parameter '{z_str}': "
+                  f"could not convert string to float: '{z_str}'")
+            continue
 
 
 def print_first(x1: float, y1: float, z1: float) -> None:

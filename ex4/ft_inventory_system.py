@@ -3,8 +3,8 @@ import sys
 
 def parse_inventory() -> dict[str, int]:
     inventory = {}
-    for i in range(1, len(sys.argv)):
-        arg = sys.argv[i]
+    counter = 1
+    for arg in sys.argv:
         if ':' not in arg:
             print(f"Error- invalid parameter '{arg}'")
             continue
@@ -23,6 +23,7 @@ def parse_inventory() -> dict[str, int]:
             inventory.update({item: quantity})
         else:
             print(f"Redundant item '{item}'- discarding")
+        counter += 1
     return inventory
 
 

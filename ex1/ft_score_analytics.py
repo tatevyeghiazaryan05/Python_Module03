@@ -3,13 +3,14 @@ import sys
 
 def valid_score() -> None:
     numbers = []
-
-    for i in range(1, len(sys.argv)):
+    counter = 1
+    for argument in sys.argv:
         try:
-            element = int(sys.argv[i])
+            element = int(argument)
             numbers.append(element)
+            counter += 1
         except ValueError:
-            print(f"Invalid parameter: '{sys.argv[i]}'")
+            print(f"Invalid parameter: '{argument}'")
     if (len(numbers) == 0):
         print(f"No scores provided. Usage: python3"
               f"{sys.argv[0]} <score1> <score2> ...")
