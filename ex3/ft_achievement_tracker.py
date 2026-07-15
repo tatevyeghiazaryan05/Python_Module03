@@ -9,19 +9,19 @@ def gen_player_achievements(achivments: list[str]) -> set[str]:
 
 if __name__ == "__main__":
     print("=== Achievement Tracker System ===")
-    achivments = ['First Steps', 'Boss Slayer', 'Treasure Hunter',
-                  'Crafting Genius', 'World Savior', 'Master Explorer',
-                  'Collector Supreme', 'Untouchable', 'Strategist',
-                  'Unstoppable', 'Speed Runner', 'Survivor', 'Sharp Mind']
-    Alice = gen_player_achievements(achivments)
-    Bob = gen_player_achievements(achivments)
-    Charlie = gen_player_achievements(achivments)
-    Dylan = gen_player_achievements(achivments)
+    achievements = ['First Steps', 'Boss Slayer', 'Treasure Hunter',
+                    'Crafting Genius', 'World Savior', 'Master Explorer',
+                    'Collector Supreme', 'Untouchable', 'Strategist',
+                    'Unstoppable', 'Speed Runner', 'Survivor', 'Sharp Mind']
+    Alice = gen_player_achievements(achievements)
+    Bob = gen_player_achievements(achievements)
+    Charlie = gen_player_achievements(achievements)
+    Dylan = gen_player_achievements(achievements)
     print(f"Player Alice: {Alice}")
     print(f"Player Bob: {Bob}")
     print(f"Player Charlie: {Charlie}")
     print(f"Player Dylan: {Dylan}")
-    all_achivments = set(achivments)
+    all_achivments = set(achievements)
     print(f"\nAll distinct achievements: {Alice.union(Bob, Charlie, Dylan)}")
     print(f"\nCommon achievements: {Alice.intersection(Bob, Charlie, Dylan)}")
     print(f"\nOnly Alice has: {Alice.difference(Bob.union(Charlie, Dylan))}")
